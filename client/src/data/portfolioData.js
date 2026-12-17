@@ -5,7 +5,7 @@ export const profileData = {
   email: 'dharanijothi07@gmail.com',
   github: 'https://github.com/dharanijothi07',
   linkedin: 'https://www.linkedin.com/in/dharani-j-a0ab9337a/',
-  photo: '/profile.jpg',
+  photo: '/profile-cutout.png',
   about:
     'Driven student who enjoys turning ideas into practical projects. Interested in exploring AI-powered tools, experimenting with new technologies, and developing creative solutions to real-world problems. Always eager to learn, adapt, and grow through hands-on experience.',
 };

@@ -5,12 +5,10 @@ import {
   Linkedin,
   Mail,
   Download,
-  ExternalLink,
-  Code2,
+  ArrowRight,
   Brain,
   Award,
   Briefcase,
-  GraduationCap,
   Send,
   CheckCircle2,
   AlertCircle,
@@ -18,7 +16,9 @@ import {
   X,
   Sparkles,
   FileText,
-  ChevronRight,
+  MapPin,
+  Trophy,
+  Cpu,
 } from 'lucide-react';
 import {
   profileData,
@@ -31,16 +31,14 @@ import {
 
 const navLinks = [
   { name: 'Home', href: '#home' },
-  { name: 'About', href: '#about' },
-  { name: 'Skills', href: '#skills' },
   { name: 'Projects', href: '#projects' },
-  { name: 'Internships', href: '#internships' },
+  { name: 'About', href: '#about' },
   { name: 'Certifications', href: '#certifications' },
   { name: 'Contact', href: '#contact' },
 ];
 
 const fadeInUp = {
-  hidden: { opacity: 0, y: 24 },
+  hidden: { opacity: 0, y: 20 },
   visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: 'easeOut' } },
 };
 
@@ -97,61 +95,69 @@ export default function App() {
     }
   };
 
+  const allSkillTags = skillsData.flatMap((s) => s.tags);
+
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100">
-      {/* Navbar */}
-      <header className="sticky top-0 z-50 border-b border-slate-800/80 bg-slate-950/80 backdrop-blur-md">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 sm:px-6">
-          <a href="#home" className="flex items-center gap-2 text-lg font-bold tracking-tight">
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-primary-500 to-rose-700 text-sm font-extrabold text-white shadow-lg shadow-primary-500/20">
-              DJ
+    <div className="min-h-screen bg-[#070707] text-neutral-100">
+      {/* Top Editorial Micro-Bar & Navigation */}
+      <header className="sticky top-0 z-50 border-b border-neutral-900 bg-[#070707]/90 backdrop-blur-md">
+        <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6">
+          <a href="#home" className="flex flex-col leading-none">
+            <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-red-500">
+              AI &amp; Data Science
             </span>
-            <span className="font-display text-white">Dharani J</span>
+            <span className="mt-0.5 text-[11px] uppercase tracking-[0.18em] text-neutral-400">
+              Dharani J
+            </span>
           </a>
 
-          {/* Desktop Nav */}
-          <nav className="hidden items-center gap-6 md:flex">
+          <nav className="hidden items-center gap-7 md:flex">
             {navLinks.map((link) => (
               <a
                 key={link.name}
                 href={link.href}
-                className="text-sm font-medium text-slate-300 transition-colors hover:text-primary-400"
+                className="text-xs font-medium uppercase tracking-[0.16em] text-neutral-400 transition-colors hover:text-red-500"
               >
                 {link.name}
               </a>
             ))}
+          </nav>
+
+          <div className="hidden items-center gap-4 md:flex">
+            <span className="flex items-center gap-1.5 text-[11px] uppercase tracking-[0.18em] text-neutral-400">
+              Available for Opportunities
+              <Sparkles className="h-3 w-3 text-red-500" />
+            </span>
             <a
               href="/resume.html"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-full bg-primary-600 px-4 py-2 text-sm font-semibold text-white shadow-md shadow-primary-600/25 transition hover:bg-primary-500"
+              className="inline-flex items-center gap-1.5 border border-red-600/60 bg-red-600/10 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.15em] text-red-400 transition hover:bg-red-600 hover:text-white"
             >
-              <Download className="h-4 w-4" />
+              <Download className="h-3.5 w-3.5" />
               Resume
             </a>
-          </nav>
+          </div>
 
-          {/* Mobile Menu Button */}
           <button
             type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="rounded-lg p-2 text-slate-300 hover:bg-slate-800 md:hidden"
+            className="rounded p-1.5 text-neutral-300 hover:bg-neutral-900 md:hidden"
             aria-label="Toggle menu"
           >
-            {mobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+            {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
         </div>
 
-        {/* Mobile Nav */}
         {mobileMenuOpen && (
-          <div className="border-t border-slate-800 bg-slate-900 px-4 py-4 md:hidden">
+          <div className="border-t border-neutral-900 bg-[#0b0b0b] px-4 py-4 md:hidden">
             <div className="flex flex-col gap-3">
               {navLinks.map((link) => (
                 <a
                   key={link.name}
                   href={link.href}
                   onClick={() => setMobileMenuOpen(false)}
-                  className="rounded-lg px-3 py-2 text-sm font-medium text-slate-200 hover:bg-slate-800"
+                  className="text-xs font-medium uppercase tracking-[0.18em] text-neutral-300 hover:text-red-500"
                 >
                   {link.name}
                 </a>
@@ -160,9 +166,9 @@ export default function App() {
                 href="/resume.html"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-2 inline-flex items-center justify-center gap-2 rounded-lg bg-primary-600 px-4 py-2.5 text-sm font-semibold text-white"
+                className="mt-2 inline-flex items-center justify-center gap-2 border border-red-600 bg-red-600/15 px-4 py-2 text-xs font-semibold uppercase tracking-widest text-red-400"
               >
-                <Download className="h-4 w-4" />
+                <Download className="h-3.5 w-3.5" />
                 Download Resume
               </a>
             </div>
@@ -171,425 +177,462 @@ export default function App() {
       </header>
 
       <main>
-        {/* Hero / Home Section */}
-        <section id="home" className="relative overflow-hidden py-20 sm:py-28">
-          <div className="pointer-events-none absolute inset-0 -z-10">
-            <div className="absolute left-1/2 top-0 h-96 w-96 -translate-x-1/2 rounded-full bg-primary-600/15 blur-3xl" />
-          </div>
+        {/* HERO SECTION — Full-section background image + giant crimson "PORTFOLIO" + portrait cutout */}
+        <section
+          id="home"
+          className="relative overflow-hidden border-b border-neutral-900 pb-16 pt-6 sm:pb-24 sm:pt-10"
+          style={{
+            backgroundImage: 'url(/hero-bg.png)',
+            backgroundSize: 'cover',
+            backgroundPosition: 'center',
+            backgroundRepeat: 'no-repeat',
+          }}
+        >
+          {/* Subtle dark overlay for cinematic contrast & readability */}
+          <div className="pointer-events-none absolute inset-0 z-0 bg-gradient-to-b from-black/45 via-black/35 to-[#070707]" />
 
-          <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-12">
-            <motion.div
-              initial="hidden"
-              animate="visible"
-              variants={fadeInUp}
-              className="lg:col-span-7"
-            >
-              <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-primary-500/30 bg-primary-500/10 px-3.5 py-1.5 text-xs font-medium text-primary-300">
-                <Sparkles className="h-3.5 w-3.5" />
-                AI &amp; Data Science Undergraduate
-              </div>
-              <h1 className="font-display text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl">
-                Hi, I&apos;m{' '}
-                <span className="bg-gradient-to-r from-primary-400 to-rose-300 bg-clip-text text-transparent">
-                  {profileData.name}
-                </span>
-              </h1>
-              <p className="mt-4 text-lg font-medium text-slate-300 sm:text-xl">
-                {profileData.title} • {profileData.college}
-              </p>
-              <p className="mt-5 max-w-2xl text-base leading-relaxed text-slate-400">
-                {profileData.about}
-              </p>
+          <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6">
+            {/* Giant Background Display Wordmark (z-0) */}
+            <div className="relative flex flex-col items-center">
+              <h2
+                aria-hidden="true"
+                className="pointer-events-none relative z-0 select-none text-center font-display text-[19vw] font-bold uppercase leading-[0.82] tracking-tight text-transparent sm:text-[150px] lg:text-[195px]"
+                style={{
+                  backgroundImage: 'linear-gradient(180deg, #dc2626 0%, #7f1d1d 65%, #070707 100%)',
+                  WebkitBackgroundClip: 'text',
+                  backgroundClip: 'text',
+                }}
+              >
+                PORTFOLIO
+              </h2>
 
-              <div className="mt-8 flex flex-wrap items-center gap-4">
-                <a
-                  href="#projects"
-                  className="inline-flex items-center gap-2 rounded-xl bg-primary-600 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-primary-600/25 transition hover:-translate-y-0.5 hover:bg-primary-500"
+              {/* Main 3-Column Editorial Hero Grid overlapping the PORTFOLIO text (z-10) */}
+              <div className="relative z-10 -mt-14 grid w-full items-end gap-8 sm:-mt-28 lg:-mt-36 lg:grid-cols-12">
+                {/* Left Column: Script greeting + Bold Name + Bio */}
+                <motion.div
+                  initial="hidden"
+                  animate="visible"
+                  variants={fadeInUp}
+                  className="order-2 lg:order-1 lg:col-span-4 lg:pb-6"
                 >
-                  View Projects
-                  <ChevronRight className="h-4 w-4" />
-                </a>
-                <a
-                  href="#contact"
-                  className="inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-900 px-6 py-3 text-sm font-semibold text-slate-200 transition hover:border-slate-600 hover:bg-slate-800"
-                >
-                  Contact Me
-                </a>
-                <a
-                  href="/resume.html"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-xl border border-primary-500/30 bg-primary-500/10 px-5 py-3 text-sm font-semibold text-primary-300 transition hover:bg-primary-500/20"
-                >
-                  <Download className="h-4 w-4" />
-                  Resume
-                </a>
-              </div>
+                  <p className="font-script text-2xl text-neutral-200 sm:text-3xl">
+                    Hello, I&apos;m
+                  </p>
+                  <h1 className="mt-1 font-display text-5xl font-bold uppercase leading-[0.95] tracking-tight text-white sm:text-6xl">
+                    {profileData.name}
+                  </h1>
+                  <p className="mt-3 text-xs font-semibold uppercase tracking-[0.18em] text-red-500">
+                    {profileData.title}
+                  </p>
+                  <p className="mt-1 text-xs text-neutral-400">{profileData.college}</p>
+                  <p className="mt-4 text-sm leading-relaxed text-neutral-400">
+                    {profileData.about}
+                  </p>
 
-              <div className="mt-8 flex items-center gap-4">
-                <a
-                  href={profileData.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex h-10 w-10 items-center justify-center rounded-lg border border-slate-800 bg-slate-900 text-slate-400 transition hover:border-primary-500/50 hover:text-white"
-                  aria-label="GitHub"
-                >
-                  <Github className="h-5 w-5" />
-                </a>
-                <a
-                  href={profileData.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex h-10 w-10 items-center justify-center rounded-lg border border-slate-800 bg-slate-900 text-slate-400 transition hover:border-primary-500/50 hover:text-white"
-                  aria-label="LinkedIn"
-                >
-                  <Linkedin className="h-5 w-5" />
-                </a>
-                <a
-                  href={`mailto:${profileData.email}`}
-                  className="flex h-10 w-10 items-center justify-center rounded-lg border border-slate-800 bg-slate-900 text-slate-400 transition hover:border-primary-500/50 hover:text-white"
-                  aria-label="Email"
-                >
-                  <Mail className="h-5 w-5" />
-                </a>
-              </div>
-            </motion.div>
+                  <div className="mt-6 flex flex-wrap items-center gap-3">
+                    <a
+                      href="#projects"
+                      className="inline-flex items-center gap-2 bg-red-600 px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.16em] text-white transition hover:bg-red-500"
+                    >
+                      View Projects
+                      <ArrowRight className="h-3.5 w-3.5" />
+                    </a>
+                    <a
+                      href="#contact"
+                      className="inline-flex items-center gap-2 border border-neutral-500/50 bg-transparent px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.16em] text-neutral-100 transition hover:border-red-500"
+                    >
+                      Contact Me
+                    </a>
+                  </div>
+                </motion.div>
 
-            <motion.div
-              initial={{ opacity: 0, scale: 0.92 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.6 }}
-              className="flex justify-center lg:col-span-5"
-            >
-              <div className="relative">
-                <div className="absolute -inset-1 rounded-3xl bg-gradient-to-tr from-primary-600 via-rose-500 to-amber-500 opacity-40 blur-lg" />
-                <div className="relative overflow-hidden rounded-3xl border border-slate-800 bg-slate-900 p-2 shadow-2xl">
+                {/* Center Column: Background-Free Portrait Cutout */}
+                <motion.div
+                  initial={{ opacity: 0, scale: 0.96 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ duration: 0.6 }}
+                  className="order-1 flex justify-center lg:order-2 lg:col-span-5"
+                >
                   <img
                     src={profileData.photo}
                     alt={profileData.name}
-                    className="h-80 w-80 rounded-2xl object-cover object-top sm:h-96 sm:w-96"
+                    className="pointer-events-none relative z-20 h-[400px] w-auto max-w-none select-none object-contain sm:h-[490px] lg:h-[540px]"
+                    style={{
+                      maskImage:
+                        'linear-gradient(to bottom, black 55%, rgba(0,0,0,0.8) 72%, rgba(0,0,0,0.35) 86%, transparent 100%)',
+                      WebkitMaskImage:
+                        'linear-gradient(to bottom, black 55%, rgba(0,0,0,0.8) 72%, rgba(0,0,0,0.35) 86%, transparent 100%)',
+                    }}
                   />
-                </div>
-              </div>
-            </motion.div>
-          </div>
-        </section>
+                </motion.div>
 
-        {/* About & Education Section */}
-        <section id="about" className="border-t border-slate-900 bg-slate-900/40 py-20">
-          <div className="mx-auto max-w-6xl px-4 sm:px-6">
-            <motion.div
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, amount: 0.2 }}
-              variants={fadeInUp}
-            >
-              <h2 className="font-display text-3xl font-bold text-white">About &amp; Education</h2>
-              <p className="mt-3 max-w-3xl text-slate-400">{profileData.about}</p>
+                {/* Right Column: Sparkle Tagline + 3 Editorial Stats */}
+                <motion.div
+                  initial="hidden"
+                  animate="visible"
+                  variants={fadeInUp}
+                  className="order-3 flex flex-col justify-between gap-6 lg:col-span-3 lg:pb-6"
+                >
+                  <div className="flex items-center gap-3">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-neutral-500/40 bg-transparent">
+                      <Sparkles className="h-4 w-4 text-red-500" />
+                    </div>
+                    <p className="text-xs leading-relaxed text-neutral-200 drop-shadow">
+                      Turning ideas into practical AI &amp; data-driven solutions.
+                    </p>
+                  </div>
 
-              <div className="mt-10 grid gap-6 md:grid-cols-3">
-                {educationData.map((edu) => (
-                  <div
-                    key={edu.degree}
-                    className="rounded-2xl border border-slate-800 bg-slate-900/80 p-6 transition hover:border-primary-500/40"
-                  >
-                    <div className="flex items-center justify-between">
-                      <GraduationCap className="h-6 w-6 text-primary-400" />
-                      <span className="rounded-full bg-primary-500/10 px-3 py-1 text-xs font-medium text-primary-300">
-                        {edu.highlight}
+                  <div className="space-y-4 border-t border-neutral-900 pt-4">
+                    <div className="flex items-center justify-between border-b border-neutral-900 pb-3">
+                      <span className="font-display text-3xl font-bold text-red-500">8.5</span>
+                      <span className="text-right text-[11px] uppercase tracking-[0.15em] text-neutral-400">
+                        B.Tech
+                        <br />
+                        CGPA
                       </span>
                     </div>
-                    <h3 className="mt-4 font-display text-lg font-semibold text-white">
-                      {edu.degree}
-                    </h3>
-                    <p className="mt-1 text-sm text-slate-400">{edu.institution}</p>
-                    <p className="mt-4 text-sm font-semibold text-primary-300">{edu.score}</p>
+                    <div className="flex items-center justify-between border-b border-neutral-900 pb-3">
+                      <span className="font-display text-3xl font-bold text-red-500">3+</span>
+                      <span className="text-right text-[11px] uppercase tracking-[0.15em] text-neutral-400">
+                        AI &amp; ML
+                        <br />
+                        Projects
+                      </span>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <span className="font-display text-3xl font-bold text-red-500">4+</span>
+                      <span className="text-right text-[11px] uppercase tracking-[0.15em] text-neutral-400">
+                        Verified
+                        <br />
+                        Certifications
+                      </span>
+                    </div>
                   </div>
-                ))}
+                </motion.div>
               </div>
-            </motion.div>
+            </div>
           </div>
         </section>
 
-        {/* Skills Section */}
-        <section id="skills" className="border-t border-slate-900 py-20">
-          <div className="mx-auto max-w-6xl px-4 sm:px-6">
-            <motion.div
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, amount: 0.2 }}
-              variants={fadeInUp}
-            >
-              <h2 className="font-display text-3xl font-bold text-white">Skills</h2>
-              <p className="mt-2 text-slate-400">
-                Core technical competencies and personal strengths.
-              </p>
+        {/* SELECTED PROJECTS — 3-Column Editorial Showcase */}
+        <section id="projects" className="border-b border-neutral-900 py-16 sm:py-20">
+          <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6">
+            <div className="mb-10 flex items-end justify-between border-b border-neutral-900 pb-4">
+              <h2 className="font-display text-2xl font-bold uppercase tracking-wide text-white sm:text-3xl">
+                Selected Projects
+              </h2>
+              <a
+                href={profileData.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-neutral-400 transition hover:text-red-500"
+              >
+                View All Projects <ArrowRight className="h-3.5 w-3.5" />
+              </a>
+            </div>
 
-              <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-                {skillsData.map((skill) => (
-                  <div
-                    key={skill.name}
-                    className="group rounded-2xl border border-slate-800 bg-slate-900/70 p-6 transition hover:-translate-y-1 hover:border-primary-500/40"
-                  >
-                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary-500/10 text-primary-400">
-                      <Code2 className="h-5 w-5" />
+            <div className="grid gap-6 md:grid-cols-3">
+              {projectsData.map((project, index) => (
+                <motion.div
+                  key={project.id}
+                  initial="hidden"
+                  whileInView="visible"
+                  viewport={{ once: true, amount: 0.2 }}
+                  variants={fadeInUp}
+                  onClick={() => setSelectedProject(project)}
+                  className="group cursor-pointer"
+                >
+                  {/* Dark Editorial Project Preview Box */}
+                  <div className="relative flex h-48 flex-col justify-between overflow-hidden border border-neutral-800 bg-gradient-to-br from-[#141414] to-[#0a0a0a] p-6 transition group-hover:border-red-600/60">
+                    <div className="flex items-center justify-between">
+                      <span className="inline-flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-red-500">
+                        <Brain className="h-3.5 w-3.5" />
+                        {project.category}
+                      </span>
+                      <Cpu className="h-4 w-4 text-neutral-700 transition group-hover:text-red-500" />
                     </div>
-                    <p className="mt-4 text-xs font-medium uppercase tracking-wider text-primary-400">
-                      {skill.category}
-                    </p>
-                    <h3 className="mt-1 font-display text-lg font-semibold text-white">
-                      {skill.name}
-                    </h3>
-                    <p className="mt-2 text-sm text-slate-400">{skill.description}</p>
-                    <div className="mt-4 flex flex-wrap gap-2">
-                      {skill.tags.map((tag) => (
-                        <span
-                          key={tag}
-                          className="rounded-md bg-slate-800 px-2.5 py-1 text-xs text-slate-300"
-                        >
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </motion.div>
-          </div>
-        </section>
-
-        {/* Projects Section */}
-        <section id="projects" className="border-t border-slate-900 bg-slate-900/40 py-20">
-          <div className="mx-auto max-w-6xl px-4 sm:px-6">
-            <motion.div
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, amount: 0.2 }}
-              variants={fadeInUp}
-            >
-              <h2 className="font-display text-3xl font-bold text-white">Projects</h2>
-              <p className="mt-2 text-slate-400">
-                Practical AI &amp; Machine Learning applications built to solve real-world problems.
-              </p>
-
-              <div className="mt-10 grid gap-6 lg:grid-cols-3">
-                {projectsData.map((project) => (
-                  <div
-                    key={project.id}
-                    className="flex flex-col justify-between rounded-2xl border border-slate-800 bg-slate-900/90 p-6 transition hover:border-primary-500/50"
-                  >
                     <div>
-                      <div className="flex items-center justify-between">
-                        <span className="inline-flex items-center gap-1.5 rounded-full bg-primary-500/10 px-3 py-1 text-xs font-medium text-primary-300">
-                          <Brain className="h-3.5 w-3.5" />
-                          {project.category}
-                        </span>
-                        <a
-                          href={project.github}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="text-slate-400 transition hover:text-white"
-                          aria-label="GitHub Repository"
-                        >
-                          <ExternalLink className="h-4 w-4" />
-                        </a>
-                      </div>
-                      <h3 className="mt-4 font-display text-lg font-bold text-white">
+                      <p className="font-display text-xl font-bold uppercase leading-tight text-white">
                         {project.shortTitle}
-                      </h3>
-                      <ul className="mt-3 space-y-2 text-sm text-slate-400">
-                        {project.points.map((pt, idx) => (
-                          <li key={idx} className="flex gap-2">
-                            <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-primary-400" />
-                            <span>{pt}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-
-                    <div className="mt-6">
-                      <div className="flex flex-wrap gap-2">
+                      </p>
+                      <div className="mt-3 flex flex-wrap gap-1.5">
                         {project.tags.map((tag) => (
                           <span
                             key={tag}
-                            className="rounded-md bg-slate-800 px-2.5 py-1 text-xs text-slate-300"
+                            className="border border-neutral-800 bg-[#070707] px-2 py-0.5 text-[10px] uppercase tracking-wider text-neutral-400"
                           >
                             {tag}
                           </span>
                         ))}
                       </div>
-                      <button
-                        type="button"
-                        onClick={() => setSelectedProject(project)}
-                        className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-primary-400 hover:text-primary-300"
-                      >
-                        View details <ChevronRight className="h-4 w-4" />
-                      </button>
                     </div>
                   </div>
-                ))}
-              </div>
-            </motion.div>
+
+                  {/* Numbered Footer Row matching reference 01, 02, 03 */}
+                  <div className="mt-3 flex items-center justify-between border-b border-neutral-900 pb-3">
+                    <div className="flex items-center gap-3">
+                      <span className="font-display text-2xl font-bold text-red-600">
+                        0{index + 1}
+                      </span>
+                      <div>
+                        <h3 className="text-xs font-semibold uppercase tracking-wider text-white">
+                          {project.shortTitle}
+                        </h3>
+                        <p className="text-[11px] uppercase tracking-wider text-neutral-500">
+                          {project.category}
+                        </p>
+                      </div>
+                    </div>
+                    <ArrowRight className="h-4 w-4 text-neutral-500 transition group-hover:translate-x-1 group-hover:text-red-500" />
+                  </div>
+                </motion.div>
+              ))}
+            </div>
           </div>
         </section>
 
-        {/* Internships & Achievements Section */}
-        <section id="internships" className="border-t border-slate-900 py-20">
-          <div className="mx-auto max-w-6xl px-4 sm:px-6">
+        {/* 3-COLUMN EDITORIAL GRID: Education & Skills | Internships & Achievements | Crimson Quote Card */}
+        <section id="about" className="border-b border-neutral-900 py-16 sm:py-20">
+          <div className="mx-auto grid max-w-6xl gap-10 px-4 sm:px-6 lg:grid-cols-12">
+            {/* Column 1: Education & Skills */}
             <motion.div
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true, amount: 0.2 }}
               variants={fadeInUp}
+              className="lg:col-span-4"
             >
-              <h2 className="font-display text-3xl font-bold text-white">
+              <h2 className="font-display text-2xl font-bold uppercase tracking-wide text-white">
+                Education &amp; Skills
+              </h2>
+
+              <p className="mt-6 text-[11px] font-semibold uppercase tracking-[0.2em] text-red-500">
+                Education
+              </p>
+              <div className="mt-4 space-y-4">
+                {educationData.map((edu) => (
+                  <div
+                    key={edu.degree}
+                    className="flex items-start justify-between gap-4 border-b border-neutral-900 pb-3"
+                  >
+                    <div>
+                      <h3 className="text-sm font-semibold text-white">{edu.degree}</h3>
+                      <p className="mt-0.5 text-xs text-neutral-500">{edu.institution}</p>
+                    </div>
+                    <span className="shrink-0 text-xs font-semibold text-red-500">
+                      {edu.score}
+                    </span>
+                  </div>
+                ))}
+              </div>
+
+              <p className="mt-8 text-[11px] font-semibold uppercase tracking-[0.2em] text-red-500">
+                Skills
+              </p>
+              <div className="mt-4 flex flex-wrap gap-2">
+                {allSkillTags.map((tag) => (
+                  <span
+                    key={tag}
+                    className="border border-neutral-800 bg-[#111111] px-3 py-1.5 text-[11px] font-medium uppercase tracking-wider text-neutral-300 transition hover:border-red-600/60 hover:text-white"
+                  >
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            </motion.div>
+
+            {/* Column 2: Internships & Achievements (Numbered Timeline) */}
+            <motion.div
+              id="internships"
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, amount: 0.2 }}
+              variants={fadeInUp}
+              className="lg:col-span-5 lg:border-l lg:border-neutral-900 lg:pl-8"
+            >
+              <h2 className="font-display text-2xl font-bold uppercase tracking-wide text-white">
                 Internships &amp; Achievements
               </h2>
-              <p className="mt-2 text-slate-400">
-                Industry internships and competitive hackathon participation.
-              </p>
 
-              <div className="mt-10 grid gap-6 md:grid-cols-3">
-                {internshipsAndAchievements.map((item) => (
-                  <div
-                    key={item.title}
-                    className="rounded-2xl border border-slate-800 bg-slate-900/70 p-6 transition hover:border-primary-500/40"
-                  >
-                    <div className="flex items-center justify-between">
-                      <Briefcase className="h-6 w-6 text-primary-400" />
-                      <span className="rounded-full bg-slate-800 px-3 py-1 text-xs font-medium text-slate-300">
-                        {item.type}
-                      </span>
+              <div className="mt-6 space-y-6">
+                {internshipsAndAchievements.map((item, idx) => (
+                  <div key={item.title} className="flex items-start gap-4">
+                    <span className="mt-2 font-display text-sm font-bold text-red-600">
+                      0{idx + 1}
+                    </span>
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-red-600/50 bg-[#111111] text-red-500">
+                      {item.type === 'Hackathon' ? (
+                        <Trophy className="h-4 w-4" />
+                      ) : (
+                        <Briefcase className="h-4 w-4" />
+                      )}
                     </div>
-                    <h3 className="mt-4 font-display text-lg font-semibold text-white">
-                      {item.title}
-                    </h3>
-                    <p className="mt-1 text-sm font-medium text-primary-300">
-                      {item.organization}
-                    </p>
-                    <p className="mt-3 text-sm text-slate-400">{item.description}</p>
+                    <div>
+                      <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-red-500">
+                        {item.organization} • {item.type}
+                      </p>
+                      <h3 className="mt-0.5 text-sm font-semibold text-white">{item.title}</h3>
+                      <p className="mt-1 text-xs leading-relaxed text-neutral-400">
+                        {item.description}
+                      </p>
+                    </div>
                   </div>
                 ))}
               </div>
             </motion.div>
-          </div>
-        </section>
 
-        {/* Certifications Section */}
-        <section id="certifications" className="border-t border-slate-900 bg-slate-900/40 py-20">
-          <div className="mx-auto max-w-6xl px-4 sm:px-6">
+            {/* Column 3: Crimson-Red Editorial Quote Card */}
             <motion.div
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true, amount: 0.2 }}
               variants={fadeInUp}
+              className="flex flex-col justify-between bg-gradient-to-b from-red-800 via-red-900 to-[#1a0505] p-8 lg:col-span-3"
             >
-              <h2 className="font-display text-3xl font-bold text-white">Certifications</h2>
-              <p className="mt-2 text-slate-400">
-                Verified credentials across AI, Data Visualisation, Java Full Stack, and Salesforce.
-              </p>
+              <div>
+                <span className="font-display text-5xl leading-none text-red-400/80">“</span>
+                <p className="mt-3 text-base font-medium leading-relaxed text-neutral-100">
+                  Driven to turn ideas into practical AI solutions through continuous learning and
+                  hands-on experimentation.
+                </p>
+                <p className="mt-6 font-script text-2xl text-white">Dharani J</p>
+              </div>
 
-              <div className="mt-10 grid gap-5 sm:grid-cols-2">
-                {certificationsData.map((cert) => (
-                  <div
-                    key={cert.title}
-                    className="flex items-start gap-4 rounded-2xl border border-slate-800 bg-slate-900/80 p-5 transition hover:border-primary-500/40"
-                  >
-                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary-500/10 text-primary-400">
-                      <Award className="h-5 w-5" />
-                    </div>
-                    <div>
-                      <span className="text-xs font-medium text-primary-400">{cert.category}</span>
-                      <h3 className="mt-0.5 font-display text-base font-semibold text-white">
-                        {cert.title}
-                      </h3>
-                      <p className="mt-1 text-sm text-slate-400">Issued by {cert.issuer}</p>
-                    </div>
-                  </div>
-                ))}
+              <div className="mt-8 border-t border-red-500/30 pt-4">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-red-200">
+                  Let&apos;s Create
+                  <br />
+                  Something Great
+                  <br />
+                  Together.
+                </p>
               </div>
             </motion.div>
           </div>
         </section>
 
-        {/* Resume Download Banner */}
-        <section id="resume" className="border-t border-slate-900 py-16">
-          <div className="mx-auto max-w-6xl px-4 sm:px-6">
-            <div className="flex flex-col items-start justify-between gap-6 rounded-3xl border border-primary-500/30 bg-gradient-to-r from-slate-900 via-slate-900 to-primary-950/40 p-8 sm:flex-row sm:items-center">
-              <div className="flex items-start gap-4">
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-primary-600/20 text-primary-400">
-                  <FileText className="h-6 w-6" />
-                </div>
-                <div>
-                  <h2 className="font-display text-2xl font-bold text-white">
-                    Looking for my full resume?
-                  </h2>
-                  <p className="mt-1 text-sm text-slate-400">
-                    View or download a clean, print-ready copy of my resume.
-                  </p>
-                </div>
+        {/* CERTIFICATIONS & RESUME */}
+        <section id="certifications" className="border-b border-neutral-900 py-16 sm:py-20">
+          <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6">
+            <div className="mb-10 flex flex-wrap items-end justify-between gap-4 border-b border-neutral-900 pb-4">
+              <div>
+                <h2 className="font-display text-2xl font-bold uppercase tracking-wide text-white sm:text-3xl">
+                  Certifications
+                </h2>
+                <p className="mt-1 text-xs uppercase tracking-[0.16em] text-neutral-500">
+                  Verified Credentials &amp; Training
+                </p>
               </div>
               <a
                 href="/resume.html"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-primary-600 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-primary-600/25 transition hover:bg-primary-500"
+                className="inline-flex items-center gap-2 border border-red-600 bg-red-600/15 px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.16em] text-red-400 transition hover:bg-red-600 hover:text-white"
               >
-                <Download className="h-4 w-4" />
+                <FileText className="h-4 w-4" />
                 View / Download Resume
               </a>
+            </div>
+
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {certificationsData.map((cert, idx) => (
+                <div
+                  key={cert.title}
+                  className="flex flex-col justify-between border border-neutral-800 bg-[#0d0d0d] p-5 transition hover:border-red-600/60"
+                >
+                  <div>
+                    <div className="flex items-center justify-between">
+                      <span className="font-display text-xl font-bold text-red-600">
+                        0{idx + 1}
+                      </span>
+                      <Award className="h-4 w-4 text-neutral-600" />
+                    </div>
+                    <p className="mt-4 text-[10px] font-semibold uppercase tracking-[0.18em] text-red-500">
+                      {cert.category}
+                    </p>
+                    <h3 className="mt-1 text-sm font-semibold leading-snug text-white">
+                      {cert.title}
+                    </h3>
+                  </div>
+                  <p className="mt-4 border-t border-neutral-900 pt-3 text-xs text-neutral-400">
+                    {cert.issuer}
+                  </p>
+                </div>
+              ))}
             </div>
           </div>
         </section>
 
-        {/* Contact Section */}
-        <section id="contact" className="border-t border-slate-900 bg-slate-900/40 py-20">
-          <div className="mx-auto max-w-6xl px-4 sm:px-6">
+        {/* CONTACT SECTION — "LET'S WORK TOGETHER" */}
+        <section id="contact" className="py-16 sm:py-20">
+          <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6">
             <div className="grid gap-12 lg:grid-cols-12">
+              {/* Left: Editorial Heading & Direct Contact */}
               <div className="lg:col-span-5">
-                <h2 className="font-display text-3xl font-bold text-white">Get in Touch</h2>
-                <p className="mt-3 text-slate-400">
-                  Have a question, project idea, or opportunity? Send me a message using the form
-                  and it will be stored directly in my database.
+                <h2 className="font-display text-4xl font-bold uppercase leading-none text-white sm:text-5xl">
+                  Let&apos;s Work
+                  <br />
+                  Together
+                </h2>
+                <p className="mt-4 text-sm leading-relaxed text-neutral-400">
+                  I&apos;m currently open for internships, AI/ML collaborations, and software
+                  development opportunities. Send a message and it will be saved directly to my
+                  database.
                 </p>
 
                 <div className="mt-8 space-y-4">
                   <a
                     href={`mailto:${profileData.email}`}
-                    className="flex items-center gap-3 text-sm text-slate-300 hover:text-primary-400"
+                    className="flex items-center gap-4 text-sm text-neutral-300 transition hover:text-red-400"
                   >
-                    <Mail className="h-5 w-5 text-primary-400" />
+                    <span className="flex h-9 w-9 items-center justify-center rounded-full border border-red-600/50 bg-[#111111] text-red-500">
+                      <Mail className="h-4 w-4" />
+                    </span>
                     {profileData.email}
                   </a>
                   <a
                     href={profileData.github}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-3 text-sm text-slate-300 hover:text-primary-400"
+                    className="flex items-center gap-4 text-sm text-neutral-300 transition hover:text-red-400"
                   >
-                    <Github className="h-5 w-5 text-primary-400" />
+                    <span className="flex h-9 w-9 items-center justify-center rounded-full border border-red-600/50 bg-[#111111] text-red-500">
+                      <Github className="h-4 w-4" />
+                    </span>
                     github.com/dharanijothi07
                   </a>
                   <a
                     href={profileData.linkedin}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-3 text-sm text-slate-300 hover:text-primary-400"
+                    className="flex items-center gap-4 text-sm text-neutral-300 transition hover:text-red-400"
                   >
-                    <Linkedin className="h-5 w-5 text-primary-400" />
+                    <span className="flex h-9 w-9 items-center justify-center rounded-full border border-red-600/50 bg-[#111111] text-red-500">
+                      <Linkedin className="h-4 w-4" />
+                    </span>
                     linkedin.com/in/dharani-j-a0ab9337a
                   </a>
+                  <div className="flex items-center gap-4 text-sm text-neutral-400">
+                    <span className="flex h-9 w-9 items-center justify-center rounded-full border border-red-600/50 bg-[#111111] text-red-500">
+                      <MapPin className="h-4 w-4" />
+                    </span>
+                    {profileData.college}
+                  </div>
                 </div>
               </div>
 
+              {/* Right: Working Contact Form */}
               <div className="lg:col-span-7">
                 <form
                   onSubmit={handleSubmit}
-                  className="rounded-2xl border border-slate-800 bg-slate-900/90 p-6 sm:p-8"
+                  className="border border-neutral-800 bg-[#0d0d0d] p-6 sm:p-8"
                 >
                   <div className="grid gap-5 sm:grid-cols-2">
                     <div>
-                      <label htmlFor="name" className="block text-sm font-medium text-slate-300">
+                      <label
+                        htmlFor="name"
+                        className="block text-[11px] font-semibold uppercase tracking-[0.16em] text-neutral-400"
+                      >
                         Your Name
                       </label>
                       <input
@@ -600,11 +643,14 @@ export default function App() {
                         value={formData.name}
                         onChange={handleInputChange}
                         placeholder="John Doe"
-                        className="mt-1.5 w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-2.5 text-sm text-white placeholder-slate-500 focus:border-primary-500 focus:outline-none"
+                        className="mt-2 w-full border border-neutral-800 bg-[#070707] px-4 py-2.5 text-sm text-white placeholder-neutral-600 focus:border-red-600 focus:outline-none"
                       />
                     </div>
                     <div>
-                      <label htmlFor="email" className="block text-sm font-medium text-slate-300">
+                      <label
+                        htmlFor="email"
+                        className="block text-[11px] font-semibold uppercase tracking-[0.16em] text-neutral-400"
+                      >
                         Email Address
                       </label>
                       <input
@@ -615,13 +661,16 @@ export default function App() {
                         value={formData.email}
                         onChange={handleInputChange}
                         placeholder="john@example.com"
-                        className="mt-1.5 w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-2.5 text-sm text-white placeholder-slate-500 focus:border-primary-500 focus:outline-none"
+                        className="mt-2 w-full border border-neutral-800 bg-[#070707] px-4 py-2.5 text-sm text-white placeholder-neutral-600 focus:border-red-600 focus:outline-none"
                       />
                     </div>
                   </div>
 
                   <div className="mt-5">
-                    <label htmlFor="subject" className="block text-sm font-medium text-slate-300">
+                    <label
+                      htmlFor="subject"
+                      className="block text-[11px] font-semibold uppercase tracking-[0.16em] text-neutral-400"
+                    >
                       Subject
                     </label>
                     <input
@@ -632,12 +681,15 @@ export default function App() {
                       value={formData.subject}
                       onChange={handleInputChange}
                       placeholder="Internship Opportunity / Collaboration"
-                      className="mt-1.5 w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-2.5 text-sm text-white placeholder-slate-500 focus:border-primary-500 focus:outline-none"
+                      className="mt-2 w-full border border-neutral-800 bg-[#070707] px-4 py-2.5 text-sm text-white placeholder-neutral-600 focus:border-red-600 focus:outline-none"
                     />
                   </div>
 
                   <div className="mt-5">
-                    <label htmlFor="message" className="block text-sm font-medium text-slate-300">
+                    <label
+                      htmlFor="message"
+                      className="block text-[11px] font-semibold uppercase tracking-[0.16em] text-neutral-400"
+                    >
                       Message
                     </label>
                     <textarea
@@ -648,16 +700,16 @@ export default function App() {
                       value={formData.message}
                       onChange={handleInputChange}
                       placeholder="Write your message here..."
-                      className="mt-1.5 w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-2.5 text-sm text-white placeholder-slate-500 focus:border-primary-500 focus:outline-none"
+                      className="mt-2 w-full border border-neutral-800 bg-[#070707] px-4 py-2.5 text-sm text-white placeholder-neutral-600 focus:border-red-600 focus:outline-none"
                     />
                   </div>
 
                   {status.type !== 'idle' && (
                     <div
-                      className={`mt-5 flex items-center gap-2 rounded-xl px-4 py-3 text-sm ${
+                      className={`mt-5 flex items-center gap-2 px-4 py-3 text-sm ${
                         status.type === 'success'
-                          ? 'bg-emerald-500/10 text-emerald-300 border border-emerald-500/30'
-                          : 'bg-rose-500/10 text-rose-300 border border-rose-500/30'
+                          ? 'border border-emerald-500/30 bg-emerald-500/10 text-emerald-300'
+                          : 'border border-red-500/30 bg-red-500/10 text-red-300'
                       }`}
                     >
                       {status.type === 'success' ? (
@@ -672,9 +724,9 @@ export default function App() {
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-primary-600 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-primary-600/25 transition hover:bg-primary-500 disabled:opacity-60"
+                    className="mt-6 inline-flex w-full items-center justify-center gap-2 bg-red-600 px-6 py-3 text-xs font-semibold uppercase tracking-[0.18em] text-white transition hover:bg-red-500 disabled:opacity-60"
                   >
-                    <Send className="h-4 w-4" />
+                    <Send className="h-3.5 w-3.5" />
                     {isSubmitting ? 'Sending...' : 'Send Message'}
                   </button>
                 </form>
@@ -684,44 +736,41 @@ export default function App() {
         </section>
       </main>
 
-      {/* Footer */}
-      <footer className="border-t border-slate-900 py-8 text-center text-sm text-slate-500">
-        <div className="mx-auto max-w-6xl px-4">
-          © {new Date().getFullYear()} {profileData.name}. Built with React, Express &amp; SQLite.
-        </div>
+      <footer className="border-t border-neutral-900 py-6 text-center text-xs uppercase tracking-[0.16em] text-neutral-600">
+        © {new Date().getFullYear()} {profileData.name} • AI &amp; Data Science Portfolio
       </footer>
 
       {/* Project Details Modal */}
       {selectedProject && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
           onClick={() => setSelectedProject(null)}
         >
           <div
-            className="w-full max-w-lg rounded-2xl border border-slate-800 bg-slate-900 p-6 shadow-2xl"
+            className="w-full max-w-lg border border-neutral-800 bg-[#0d0d0d] p-6 shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-start justify-between gap-4">
               <div>
-                <span className="text-xs font-medium text-primary-400">
+                <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-red-500">
                   {selectedProject.category}
                 </span>
-                <h3 className="mt-1 font-display text-xl font-bold text-white">
+                <h3 className="mt-1 font-display text-2xl font-bold uppercase text-white">
                   {selectedProject.title}
                 </h3>
               </div>
               <button
                 type="button"
                 onClick={() => setSelectedProject(null)}
-                className="rounded-lg p-1 text-slate-400 hover:bg-slate-800 hover:text-white"
+                className="p-1 text-neutral-400 hover:text-white"
               >
                 <X className="h-5 w-5" />
               </button>
             </div>
-            <ul className="mt-4 space-y-2 text-sm text-slate-300">
+            <ul className="mt-4 space-y-2 text-sm text-neutral-300">
               {selectedProject.points.map((pt, i) => (
                 <li key={i} className="flex gap-2">
-                  <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-primary-400" />
+                  <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-red-500" />
                   <span>{pt}</span>
                 </li>
               ))}
@@ -730,18 +779,18 @@ export default function App() {
               {selectedProject.tags.map((tag) => (
                 <span
                   key={tag}
-                  className="rounded-md bg-slate-800 px-2.5 py-1 text-xs text-slate-300"
+                  className="border border-neutral-800 bg-[#070707] px-2.5 py-1 text-[11px] uppercase tracking-wider text-neutral-300"
                 >
                   {tag}
                 </span>
               ))}
             </div>
-            <div className="mt-6 flex justify-end gap-3">
+            <div className="mt-6 flex justify-end">
               <a
                 href={selectedProject.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-xl bg-primary-600 px-4 py-2 text-sm font-semibold text-white hover:bg-primary-500"
+                className="inline-flex items-center gap-2 bg-red-600 px-4 py-2 text-xs font-semibold uppercase tracking-[0.15em] text-white hover:bg-red-500"
               >
                 <Github className="h-4 w-4" />
                 View on GitHub
